@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio Editor — Oscar Godwin</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#14201c;--muted:#5b6b64;--line:#dfe6e1;--accent:#0b6b57;--accent2:#e8f3ef;--warn:#8a5a00;--bad:#a11}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+h1{font-size:1.25rem;margin:0}h2{font-size:1rem;margin:1.4rem 0 .6rem}.sub{color:var(--muted);font-size:.9rem;margin:.2rem 0 0}
+main{display:grid;grid-template-columns:minmax(340px,520px) 1fr;gap:1rem;padding:1rem;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:.9rem 0 .3rem}
+.hint{color:var(--muted);font-size:.8rem;font-weight:400}
+input[type=text],input[type=password],textarea,select{width:100%;padding:.55rem .65rem;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:.92rem;background:#fff}
+textarea{min-height:64px;resize:vertical}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+#status{font-size:.9rem;padding:.7rem .9rem;border-radius:10px;background:var(--accent2);display:none;margin-bottom:1rem;white-space:pre-wrap}
+#status.err{background:#fdecec;color:var(--bad)}#status.warn{background:#fff4d6;color:var(--warn)}
+iframe{width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.changed{outline:2px solid #f2b705}
+details{margin-top:.6rem}summary{cursor:pointer;font-weight:600}
+ol,ul{padding-left:1.2rem;line-height:1.55;font-size:.92rem}
+code{background:var(--accent2);padding:.1rem .35rem;border-radius:6px;font-size:.85em}
+#photoPreview{max-width:160px;border-radius:12px;display:none;margin-top:.6rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Portfolio Editor</h1>
+    <p class="sub">Edit your wording, preview it, save — your live site updates in about a minute.</p>
+  </div>
+  <div class="row" style="margin:0">
+    <select id="pageSel" aria-label="Choose page" style="width:auto">
+      <option value="index.html">Professional page</option>
+      <option value="many-hats.html">Many Hats page</option>
+    </select>
+    <button id="reloadBtn" type="button">Reload from GitHub</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div id="status" role="status"></div>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Connect (once)</h2>
+      <p class="hint">Saving needs a GitHub access token — a private key that lets this page update only your portfolio repo. Create one at
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>:
+      name it “Portfolio editor”, set Repository access to <b>Only select repositories → oscargodwin.github.io</b>,
+      then under Permissions → Repository permissions set <b>Contents: Read and write</b>. Generate, copy, paste below.</p>
+      <label for="token">GitHub token <span class="hint">(stays in your browser only, never sent anywhere except GitHub)</span></label>
+      <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+      <label style="font-weight:400"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Edit the words</h2>
+      <p class="hint">Only change the text in the boxes. The preview updates as you type. Yellow outline = changed.</p>
+      <div id="fields"></div>
+
+      <h2>Contact details (both pages use these)</h2>
+      <label for="f-email">Email</label>
+      <input type="text" id="f-email">
+      <label for="f-whatsapp">WhatsApp number <span class="hint">(digits with country code, e.g. 917871875853)</span></label>
+      <input type="text" id="f-whatsapp">
+      <label for="f-linkedin">LinkedIn URL</label>
+      <input type="text" id="f-linkedin">
+
+      <h2>Your photo</h2>
+      <p class="hint">Choose a photo and it replaces the OG monogram on the selected page when you save. A clear head-and-shoulders shot works best.</p>
+      <input type="file" id="photo" accept="image/*">
+      <img id="photoPreview" alt="Your chosen photo preview">
+
+      <h2>Anything else</h2>
+      <p class="hint">Find-and-replace any exact wording on the page.</p>
+      <label for="customFind">Find this exact text</label>
+      <textarea id="customFind"></textarea>
+      <label for="customReplace">Replace with</label>
+      <textarea id="customReplace"></textarea>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Save</h2>
+      <p class="hint">Save commits the change to GitHub. Your live page rebuilds automatically — give it about a minute, then refresh.</p>
+      <div class="row">
+        <button class="primary" id="saveBtn" type="button">Save to live site</button>
+        <button id="backupBtn" type="button">Download backup</button>
+      </div>
+      <details>
+        <summary>Prefer editing on GitHub directly?</summary>
+        <ol>
+          <li>Open <a href="https://github.com/oscargodwin/oscargodwin.github.io" target="_blank" rel="noopener">your repo</a> and click <code>index.html</code> (professional) or <code>many-hats.html</code> (creative).</li>
+          <li>Click the pencil icon (Edit). Press <code>Ctrl+F</code> / <code>Cmd+F</code> and search for the words you want to change — edit only the words, never the tags in <code>&lt; &gt;</code>.</li>
+          <li>Click <b>Commit changes</b>, write a short note like “Update headline”, commit to <code>main</code>.</li>
+          <li>Wait a minute, refresh <a href="https://oscargodwin.github.io/" target="_blank" rel="noopener">oscargodwin.github.io</a>.</li>
+          <li>Photo: use <b>Add file → Upload files</b> to add an image, then ask OG to wire it in once — or use the photo box above.</li>
+          <li>Made a mistake? In the repo, open <b>Commits</b>, find the previous version, and restore it — or ask OG. Nothing is ever lost; every version is kept.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+  <section>
+    <div class="card" style="padding:.6rem">
+      <p class="hint" style="margin:.2rem .4rem .6rem">Live preview of your edits (not yet saved)</p>
+      <iframe id="preview" title="Portfolio preview"></iframe>
+    </div>
+  </section>
+</main>
+<script>
+const REPO="oscargodwin/oscargodwin.github.io";
+const FIELDS={
+ "index.html":[
+  ["Page title (browser tab + Google)","Oscar Godwin | AVEVA MES Specialist — Manufacturing IT & IT-OT, India"],
+  ["Headline under your name","AVEVA MES Specialist <span class=\"sep\">|</span> Manufacturing IT / IT-OT at Vesuvius"],
+  ["Location line","Visakhapatnam, India"],
+  ["Impact section intro","AVEVA MES rollout at Vesuvius, historian data, SQL automation, and earlier Rockwell and Model-Driven MES work. What needed doing, what I did, and what changed."],
+  ["Trainer stat line","NCC cadets trained across 5 camps in 5 states"]
+ ],
+ "many-hats.html":[
+  ["Page title (browser tab + Google)","Oscar Godwin | AVEVA MES Specialist, IT-OT & Manufacturing IT"],
+  ["Opening line","AVEVA MES Specialist at Vesuvius, working in Manufacturing IT and IT-OT. Also a CADET Trainer, psychologist and Certified Lay Counsellor, NCC Senior Under Officer, and national-level hockey player."],
+  ["Location line","Oscar Godwin · Visakhapatnam, India"]
+ ]
+};
+let currentFile="index.html", originalHtml="", currentSha=null, photoData=null, photoExt="jpg";
+const $=id=>document.getElementById(id);
+function status(msg,kind){const s=$("status");s.textContent=msg;s.className=kind||"";s.style.display="block";}
+function b64decodeUtf8(b64){const bin=atob(b64.replace(/\n/g,""));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
+function b64encodeUtf8(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+function token(){return $("token").value.trim();}
+function headers(){const h={"Accept":"application/vnd.github+json"};if(token())h["Authorization"]="Bearer "+token();return h;}
+async function api(path,opts){const r=await fetch("https://api.github.com/repos/"+REPO+"/"+path,Object.assign({headers:headers()},opts||{}));if(!r.ok){throw new Error("GitHub said "+r.status+" — "+(await r.text()).slice(0,200));}return r.json();}
+async function load(){
+  status("Loading "+currentFile+" from GitHub…");
+  try{
+    const data=await api("contents/"+currentFile);
+    originalHtml=b64decodeUtf8(data.content);currentSha=data.sha;
+    buildFields();renderPreview();
+    status("Loaded. Edit the boxes, check the preview, then Save.");
+  }catch(e){status("Could not load the page. Check your connection and try Reload.\n"+e.message,"err");}
+}
+function buildFields(){
+  const wrap=$("fields");wrap.innerHTML="";
+  (FIELDS[currentFile]||[]).forEach(([label,find],i)=>{
+    const lab=document.createElement("label");lab.textContent=label;wrap.appendChild(lab);
+    const ta=document.createElement("textarea");ta.id="field-"+i;ta.dataset.find=find;
+    ta.value=originalHtml.includes(find)?find:"";
+    if(!ta.value){ta.placeholder="Not found on page — it may already have been changed. Use find-and-replace below.";ta.disabled=true;}
+    ta.addEventListener("input",()=>{ta.classList.toggle("changed",ta.value!==find);renderPreview();});
+    wrap.appendChild(ta);
+  });
+  const email=(originalHtml.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[""])[0];
+  const wa=(originalHtml.match(/wa\.me\/(\d+)/)||[])[1]||"";
+  const li=(originalHtml.match(/https:\/\/www\.linkedin\.com\/in\/[\w-]+/)||[""])[0];
+  $("f-email").value=email;$("f-email").dataset.orig=email;
+  $("f-whatsapp").value=wa;$("f-whatsapp").dataset.orig=wa;
+  $("f-linkedin").value=li;$("f-linkedin").dataset.orig=li;
+  ["f-email","f-whatsapp","f-linkedin","customFind","customReplace"].forEach(id=>{$(id).oninput=renderPreview;});
+}
+function editedHtml(){
+  let html=originalHtml;
+  document.querySelectorAll("#fields textarea").forEach(ta=>{
+    if(!ta.disabled&&ta.value&&ta.value!==ta.dataset.find){html=html.split(ta.dataset.find).join(ta.value);}
+  });
+  const pairs=[["f-email"],["f-whatsapp"],["f-linkedin"]];
+  pairs.forEach(([id])=>{const el=$(id);if(el.dataset.orig&&el.value&&el.value!==el.dataset.orig){html=html.split(el.dataset.orig).join(el.value.trim());}});
+  const cf=$("customFind").value,cr=$("customReplace").value;
+  if(cf&&cr&&html.includes(cf)){html=html.split(cf).join(cr);}
+  if(photoData){
+    const src="assets/oscar-photo."+photoExt;
+    const img='<img src="'+src+'" alt="Oscar Godwin" style="width:100%;height:100%;object-fit:cover;display:block">';
+    if(html.includes('class="photo-placeholder"')){
+      html=html.replace(/<div class="photo-placeholder"[^>]*>[\s\S]*?<\/div>/,'<div class="photo-placeholder" role="img" aria-label="Oscar Godwin">'+img+'</div>');
+    }else if(html.includes('class="photo-frame"')){
+      html=html.replace(/<div class="photo-frame"[^>]*>[\s\S]*?<\/div>\s*<\/div>/,'<div class="photo-frame" role="img" aria-label="Oscar Godwin">'+img+'</div></div>');
+    }
+  }
+  return html;
+}
+function renderPreview(){if(originalHtml)$("preview").srcdoc=editedHtml();}
+$("photo").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  photoExt=(f.name.split(".").pop()||"jpg").toLowerCase().replace("jpeg","jpg");
+  const reader=new FileReader();
+  reader.onload=()=>{photoData=reader.result.split(",")[1];$("photoPreview").src=reader.result;$("photoPreview").style.display="block";renderPreview();};
+  reader.readAsDataURL(f);
+});
+$("pageSel").addEventListener("change",e=>{currentFile=e.target.value;photoData=null;$("photoPreview").style.display="none";load();});
+$("reloadBtn").addEventListener("click",load);
+$("backupBtn").addEventListener("click",()=>{
+  const blob=new Blob([editedHtml()],{type:"text/html"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=currentFile;a.click();
+});
+$("saveBtn").addEventListener("click",async()=>{
+  if(!token()){status("Paste your GitHub token first (step 1). Without it this page can preview but not save.","warn");return;}
+  if($("remember").checked)localStorage.setItem("portfolioEditorToken",token());else localStorage.removeItem("portfolioEditorToken");
+  $("saveBtn").disabled=true;
+  try{
+    if(photoData){
+      status("Uploading your photo…");
+      const path="assets/oscar-photo."+photoExt;let sha=null;
+      try{sha=(await api("contents/"+path)).sha;}catch(e){}
+      await api("contents/"+path,{method:"PUT",body:JSON.stringify({message:"Update portfolio photo",content:photoData,sha:sha||undefined})});
+    }
+    status("Saving "+currentFile+"…");
+    const fresh=await api("contents/"+currentFile); // avoid overwriting newer edits
+    if(fresh.sha!==currentSha){status("The page changed on GitHub since you loaded it. Reload, redo your edit, then save — this protects newer changes.","warn");$("saveBtn").disabled=false;return;}
+    await api("contents/"+currentFile,{method:"PUT",body:JSON.stringify({message:"Portfolio edit via admin page",content:b64encodeUtf8(editedHtml()),sha:currentSha})});
+    status("Saved. Your live site rebuilds automatically — wait about a minute, then refresh oscargodwin.github.io. Reloading the editor…");
+    photoData=null;setTimeout(load,1500);
+  }catch(e){status("Save failed. Check the token has Contents: Read and write on this repo.\n"+e.message,"err");}
+  $("saveBtn").disabled=false;
+});
+const saved=localStorage.getItem("portfolioEditorToken");if(saved)$("token").value=saved;
+load();
+</script>
+</body>
+</html>
