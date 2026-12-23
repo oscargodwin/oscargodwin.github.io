@@ -118,14 +118,14 @@ a{color:var(--accent)}
 const REPO="oscargodwin/oscargodwin.github.io";
 const FIELDS={
  "index.html":[
-  ["Page title (browser tab + Google)","Oscar Godwin | AVEVA MES Specialist — Manufacturing IT & IT-OT, India"],
+  ["Page title (browser tab + Google)","Oscar Godwin | AVEVA MES Specialist — Manufacturing IT &amp; IT-OT, India"],
   ["Headline under your name","AVEVA MES Specialist <span class=\"sep\">|</span> Manufacturing IT / IT-OT at Vesuvius"],
   ["Location line","Visakhapatnam, India"],
   ["Impact section intro","AVEVA MES rollout at Vesuvius, historian data, SQL automation, and earlier Rockwell and Model-Driven MES work. What needed doing, what I did, and what changed."],
   ["Trainer stat line","NCC cadets trained across 5 camps in 5 states"]
  ],
  "many-hats.html":[
-  ["Page title (browser tab + Google)","Oscar Godwin | AVEVA MES Specialist, IT-OT & Manufacturing IT"],
+  ["Page title (browser tab + Google)","Oscar Godwin | AVEVA MES Specialist, IT-OT &amp; Manufacturing IT"],
   ["Opening line","AVEVA MES Specialist at Vesuvius, working in Manufacturing IT and IT-OT. Also a CADET Trainer, psychologist and Certified Lay Counsellor, NCC Senior Under Officer, and national-level hockey player."],
   ["Location line","Oscar Godwin · Visakhapatnam, India"]
  ]
@@ -152,9 +152,9 @@ function buildFields(){
   (FIELDS[currentFile]||[]).forEach(([label,find],i)=>{
     const lab=document.createElement("label");lab.textContent=label;wrap.appendChild(lab);
     const ta=document.createElement("textarea");ta.id="field-"+i;ta.dataset.find=find;
-    ta.value=originalHtml.includes(find)?find:"";
+    ta.value=originalHtml.includes(find)?find.replace(/&amp;/g,"&"):"";
     if(!ta.value){ta.placeholder="Not found on page — it may already have been changed. Use find-and-replace below.";ta.disabled=true;}
-    ta.addEventListener("input",()=>{ta.classList.toggle("changed",ta.value!==find);renderPreview();});
+    ta.addEventListener("input",()=>{ta.classList.toggle("changed",ta.value!==find.replace(/&amp;/g,"&"));renderPreview();});
     wrap.appendChild(ta);
   });
   const email=(originalHtml.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[""])[0];
@@ -168,7 +168,7 @@ function buildFields(){
 function editedHtml(){
   let html=originalHtml;
   document.querySelectorAll("#fields textarea").forEach(ta=>{
-    if(!ta.disabled&&ta.value&&ta.value!==ta.dataset.find){html=html.split(ta.dataset.find).join(ta.value);}
+    if(!ta.disabled&&ta.value&&ta.value!==ta.dataset.find.replace(/&amp;/g,"&")){const v=ta.dataset.find.includes("&amp;")?ta.value.replace(/&/g,"&amp;"):ta.value;html=html.split(ta.dataset.find).join(v);}
   });
   const pairs=[["f-email"],["f-whatsapp"],["f-linkedin"]];
   pairs.forEach(([id])=>{const el=$(id);if(el.dataset.orig&&el.value&&el.value!==el.dataset.orig){html=html.split(el.dataset.orig).join(el.value.trim());}});
