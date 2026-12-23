@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Oscar Godwin | AVEVA MES &amp; IT-OT Specialist in India</title>
+<meta name="description" content="Oscar Godwin is a Manufacturing IT / IT-OT Specialist in Visakhapatnam, India, specialising in AVEVA MES implementation, Rockwell FactoryTalk ProductionCentre, AVEVA Historian, IT/OT integration and manufacturing digitalization for global sites.">
+<meta name="author" content="Oscar Godwin">
+<meta name="keywords" content="Oscar Godwin, AVEVA MES, Manufacturing Execution Systems, MES implementation, IT/OT integration, AVEVA Historian, manufacturing digitalization, Rockwell FactoryTalk ProductionCentre, Manufacturing IT">
+<meta name="robots" content="index, follow">
+<!-- Canonical: add <link rel="canonical"> with the final public URL when this page gets its permanent home. -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Oscar Godwin | AVEVA MES &amp; IT-OT Specialist in India">
+<meta property="og:description" content="Manufacturing IT / IT-OT Specialist — AVEVA &amp; Rockwell MES, global rollout and support, historian data and SQL automation. Bridging the shop floor to enterprise systems.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Oscar Godwin | AVEVA MES &amp; IT-OT Specialist in India">
+<meta name="twitter:description" content="AVEVA &amp; Rockwell MES · IT/OT integration · Global MES rollout and support · Trainer · Psychologist">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Oscar Godwin",
+  "jobTitle": "Manufacturing IT / IT-OT Specialist",
+  "description": "Manufacturing IT / IT-OT Specialist specialising in AVEVA MES, Rockwell FactoryTalk ProductionCentre, AVEVA Historian and IT/OT integration for global manufacturing sites.",
+  "email": "mailto:oscargodwin@gmail.com",
+  "sameAs": ["https://www.linkedin.com/in/oscargodwin"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Visakhapatnam", "addressCountry": "IN" },
+  "knowsAbout": ["AVEVA MES", "Manufacturing Execution Systems", "MES implementation", "IT/OT integration", "AVEVA Historian", "Manufacturing digitalization", "Rockwell FactoryTalk ProductionCentre", "AVEVA Work Tasks", "MS SQL Server"],
+  "knowsLanguage": ["Tamil", "English", "Hindi", "German"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="light"]{
+    --bg:#f6f8f7; --surface:#ffffff; --surface-2:#eef3f1; --ink:#13201c; --muted:#4c5d57;
+    --line:#d9e2de; --accent:#0c6b5d; --accent-ink:#ffffff; --accent-soft:#e2efeb;
+    --amber:#b45309; --nav:rgba(246,248,247,.92); --shadow:0 18px 44px rgba(19,32,28,.08);
+    --chip:#eef3f1;
+  }
+  [data-theme="dark"]{
+    --bg:#0c1412; --surface:#121e1a; --surface-2:#17261f; --ink:#e9f1ed; --muted:#a9bcb3;
+    --line:#263832; --accent:#3ec9ae; --accent-ink:#06231c; --accent-soft:#17352c;
+    --amber:#f0b269; --nav:rgba(12,20,18,.92); --shadow:0 18px 44px rgba(0,0,0,.35);
+    --chip:#1a2b24;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .25s ease,color .25s ease;
+  }
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--amber); outline-offset:3px; border-radius:4px}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:1rem;min-height:64px}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:-.01em;margin-right:auto;padding:.4rem 0}
+  .mono-badge{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.74rem;line-height:1.2}
+  nav.links{display:flex;gap:.15rem;flex-wrap:wrap}
+  nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.88rem;padding:.65rem .52rem;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--ink);background:var(--surface-2)}
+  .theme-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.88rem;padding:.55rem .85rem;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap}
+  .theme-btn:hover{border-color:var(--accent)}
+  /* Hero */
+  .hero{padding:4.2rem 0 2.6rem}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:3rem;align-items:center}
+  .identity{display:flex;align-items:center;gap:1.3rem;margin-bottom:1.35rem}
+  .photo-placeholder{position:relative;width:118px;aspect-ratio:4/5;flex:0 0 118px;display:grid;place-items:center;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:var(--shadow);overflow:hidden}
+  .photo-placeholder::before{content:"";position:absolute;inset:8px;border:1px dashed var(--line);border-radius:16px;pointer-events:none}
+  .photo-placeholder::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--accent-soft);opacity:.72;right:-72px;top:-72px}
+  .photo-monogram{position:relative;z-index:1;font-family:"IBM Plex Mono",monospace;font-size:1.65rem;font-weight:600;letter-spacing:.08em;color:var(--accent);padding-bottom:1.15rem}
+  .photo-label{position:absolute;z-index:1;left:50%;bottom:.72rem;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.32rem;padding:.2rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .photo-label svg{width:12px;height:12px}
+  .identity-copy{min-width:0}
+  .place{font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--accent);font-weight:600;margin:0 0 .45rem}
+  h1{font-size:clamp(2.7rem,6.5vw,4.4rem);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800}
+  .role{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.35;font-weight:700;letter-spacing:-.015em;margin:0 0 1rem}
+  .role .sep{color:var(--accent)}
+  .lede{color:var(--muted);font-size:1.08rem;max-width:38rem;margin:0 0 1.7rem}
+  .lede strong{color:var(--ink)}
+  .cta-row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:700;font-size:.98rem;padding:.8rem 1.25rem;border-radius:12px;min-height:52px;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn svg{width:18px;height:18px;flex:0 0 18px}
+  .collab{margin:1.25rem 0 0;color:var(--muted);font-size:.94rem}
+  .collab strong{color:var(--ink)}
+  /* Architecture motif */
+  .arch{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:var(--shadow)}
+  .arch h2{font-size:.92rem;margin:0 0 1.1rem;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--muted)}
+  .layer{border:1px solid var(--line);border-radius:14px;padding:.95rem 1.05rem;background:var(--surface-2)}
+  .layer b{display:block;font-size:1rem;letter-spacing:-.01em}
+  .layer span{color:var(--muted);font-size:.88rem;line-height:1.45;display:block;margin-top:.15rem}
+  .layer.mid{background:var(--accent-soft);border-color:var(--accent)}
+  .arrow{display:flex;justify-content:center;padding:.28rem 0;color:var(--accent);font-size:1.05rem;line-height:1}
+  .arch-note{margin:1rem 0 0;font-size:.88rem;color:var(--muted)}
+  /* Proof strip */
+  .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:2.6rem}
+  .proof div{background:var(--surface);padding:1.25rem 1.2rem}
+  .proof b{display:block;font-size:1.65rem;letter-spacing:-.03em;line-height:1.1}
+  .proof span{color:var(--muted);font-size:.9rem;line-height:1.45;display:block;margin-top:.3rem}
+  /* Sections */
+  section{padding:3.4rem 0 .6rem;scroll-margin-top:84px}
+  .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:.6rem}
+  .sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.95rem}
+  h2.sec-title{font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.03em;line-height:1.15;margin:0}
+  .sec-sub{color:var(--muted);max-width:44rem;margin:.4rem 0 1.8rem}
+  /* Impact */
+  .impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+  .card.featured{grid-column:1/-1}
+  .card h3{margin:0 0 .35rem;font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
+  .card .context{color:var(--accent);font-weight:600;font-size:.9rem;margin:0 0 1rem;font-family:"IBM Plex Mono",monospace}
+  .pdo{display:grid;gap:.7rem;margin:0}
+  .pdo div{display:grid;grid-template-columns:7.2rem 1fr;gap:.9rem}
+  .pdo dt{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--muted);padding-top:.22rem;text-transform:uppercase;letter-spacing:.04em}
+  .pdo dd{margin:0;color:var(--muted);font-size:.97rem}
+  .pdo dd strong{color:var(--ink)}
+  .featured .pdo{grid-template-columns:1fr 1fr 1fr;gap:1.2rem}
+  .featured .pdo div{grid-template-columns:1fr;gap:.25rem}
+  /* Expertise */
+  .expertise{border-top:1px solid var(--line)}
+  .exp-row{display:grid;grid-template-columns:15rem 1fr;gap:1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+  .exp-row h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0}
+  .chips li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.38rem .8rem;font-size:.9rem;font-weight:500}
+  /* Certifications */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .cert{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.25rem;display:flex;gap:.9rem;align-items:flex-start}
+  .cert .seal{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .cert .seal svg{width:20px;height:20px}
+  .cert b{display:block;line-height:1.35;letter-spacing:-.01em}
+  .cert-link{color:var(--ink);text-decoration:none}
+  .cert-link:hover,.cert-link:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+  .cert-link .ext{color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.78em;font-weight:600;white-space:nowrap}
+  .cert span{color:var(--muted);font-size:.88rem;font-family:"IBM Plex Mono",monospace}
+  /* Recommendations */
+  .testimonial-shell{position:relative;max-width:920px;margin-inline:auto;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(1.35rem,4vw,2.4rem);box-shadow:var(--shadow)}
+  .testimonial-shell::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--accent)}
+  .testimonial-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .testimonial-kicker{margin:0;color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .testimonial-tools{display:flex;align-items:center;gap:.75rem}
+  .testimonial-counter{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+  .pause-btn{appearance:none;min-height:44px;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+  .pause-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .slides{display:grid;margin-top:.6rem}
+  .slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;min-height:310px;margin:0;opacity:0;visibility:hidden;transform:translateX(-18px);pointer-events:none;transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+  .slide.active{position:relative;z-index:1;opacity:1;visibility:visible;transform:translateX(0);pointer-events:auto;transition:opacity .45s ease .22s,transform .45s ease .22s,visibility 0s linear .22s}
+  .quote-mark{color:var(--accent);font-family:Georgia,serif;font-size:3rem;line-height:.65;margin-bottom:1rem}
+  .slide blockquote{margin:0;max-width:48rem;font-size:clamp(1.35rem,2.7vw,1.85rem);line-height:1.45;letter-spacing:-.02em;font-weight:650}
+  .slide figcaption{margin-top:1.45rem}
+  .slide figcaption strong{display:block;font-size:1.02rem;letter-spacing:-.01em}
+  .slide figcaption span{display:block;color:var(--muted);font-size:.94rem;line-height:1.5;margin-top:.15rem}
+  .testimonial-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.2rem;padding-top:1.15rem;border-top:1px solid var(--line)}
+  .arrow-btn{appearance:none;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--ink);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer}
+  .arrow-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .dots{display:flex;align-items:center;justify-content:center;gap:.1rem}
+  .dot{appearance:none;position:relative;width:26px;height:44px;padding:0;border:0;background:transparent;cursor:pointer}
+  .dot::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:999px;background:var(--line);transform:translate(-50%,-50%);transition:width .25s ease,background .25s ease}
+  .dot:hover::after{background:var(--muted)}
+  .dot.active::after{width:22px;background:var(--accent)}
+  .recommendations-link{margin:1.15rem 0 0;text-align:center}
+  .recommendations-link a{font-weight:700;text-underline-offset:.18em}
+  /* Timeline */
+  .timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line);display:grid;gap:1.9rem}
+  .timeline li{position:relative}
+  .timeline li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+  .when{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--accent);font-weight:600}
+  .timeline h3{margin:.15rem 0 .2rem;font-size:1.12rem;letter-spacing:-.01em}
+  .timeline p{margin:0;color:var(--muted);max-width:46rem;font-size:.98rem}
+  .parallel{margin-top:1.6rem;background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.35rem}
+  .parallel p{margin:0;color:var(--muted)} .parallel strong{color:var(--ink)}
+  /* Training */
+  .train-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:1.1rem;align-items:stretch}
+  .train-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+  .train-stats div{background:var(--surface-2);border-radius:14px;padding:1rem}
+  .train-stats b{display:block;font-size:1.45rem;letter-spacing:-.03em;line-height:1.1}
+  .train-stats span{color:var(--muted);font-size:.86rem;line-height:1.4;display:block;margin-top:.25rem}
+  .card p.body{color:var(--muted);margin:.2rem 0 0}
+  .card p.body strong{color:var(--ink)}
+  /* Education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+  .edu{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.25rem}
+  .edu b{display:block;font-size:1.05rem;letter-spacing:-.01em}
+  .edu span{color:var(--muted);font-size:.93rem}
+  /* Contact */
+  .contact-box{background:var(--ink);color:var(--bg);border-radius:24px;padding:2.6rem;margin:1rem 0 3.4rem}
+  [data-theme="dark"] .contact-box{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+  .contact-box h2{font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.03em;margin:0 0 .6rem;line-height:1.12}
+  .contact-box p{opacity:.82;max-width:38rem;margin:0 0 1.6rem}
+  .contact-box .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .contact-box .btn-ghost{background:transparent;color:inherit;border-color:currentColor}
+  .copy-btn{appearance:none;background:transparent;border:1px solid currentColor;color:inherit;font:inherit;font-weight:600;font-size:.92rem;padding:.8rem 1.1rem;border-radius:12px;cursor:pointer;min-height:52px}
+  .copy-note{font-size:.9rem;margin:.9rem 0 0;min-height:1.4em}
+  footer{border-top:1px solid var(--line);padding:1.6rem 0 2.6rem;color:var(--muted);font-size:.92rem}
+  .foot-in{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+  footer a{font-weight:600;text-decoration:none;padding:.4rem 0;display:inline-block}
+  @media (max-width:900px){
+    nav.links{display:none}
+    .hero{padding-top:2rem;display:flex;flex-direction:column}
+    .hero-grid{display:contents}
+    .hero-copy{order:1}
+    .proof{order:2;margin-top:1.6rem}
+    .arch{order:3;margin-top:1.4rem}
+    .proof div{padding:.95rem 1rem}
+    .proof b{font-size:1.35rem}
+    .train-grid{grid-template-columns:1fr;gap:1.8rem}
+    .proof{grid-template-columns:1fr 1fr}
+    .impact-grid,.cert-grid,.edu-grid{grid-template-columns:1fr}
+    .featured .pdo{grid-template-columns:1fr}
+    .exp-row{grid-template-columns:1fr;gap:.7rem}
+    .pdo div{grid-template-columns:1fr;gap:.15rem}
+    .train-stats{grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+    .train-stats div{padding:.8rem}
+    .contact-box{padding:1.8rem 1.4rem}
+    .brand small{display:none}
+    .identity{gap:.95rem;margin-bottom:1.15rem}
+    .photo-placeholder{width:88px;flex-basis:88px;border-radius:18px}
+    .photo-placeholder::before{inset:6px;border-radius:13px}
+    .photo-monogram{font-size:1.28rem}
+    .photo-label{bottom:.55rem;padding:.16rem .45rem;font-size:.56rem}
+    h1{font-size:clamp(2.35rem,11vw,3.2rem)}
+    .slide{min-height:390px}
+    .slide blockquote{font-size:1.28rem;line-height:1.5}
+    .testimonial-controls{gap:.55rem}
+    .dot{width:23px}
+  }
+  @media (max-width:420px){ .train-stats{grid-template-columns:1fr} .proof{grid-template-columns:1fr 1fr} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} body{transition:none} .slide,.dot::after{transition:none} }
+  @media print{
+    header.nav,.theme-btn,.copy-btn,.testimonial-controls,.pause-btn{display:none!important}
+    .slide:not(.active){display:none!important}
+    .slide{min-height:0}
+    body{background:#fff;color:#000;font-size:12pt}
+    section{padding:1.2rem 0 .2rem}
+    .card,.cert,.edu,.arch,.proof div{box-shadow:none;break-inside:avoid}
+    .contact-box{background:#fff;color:#000;border:1px solid #999}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Oscar Godwin — back to top">
+      <span class="mono-badge" aria-hidden="true">OG</span>
+      <span>Oscar Godwin<small>AVEVA MES · IT-OT Specialist</small></span>
+    </a>
+    <nav class="links" aria-label="Portfolio sections">
+      <a href="#impact">Impact</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#experience">Experience</a>
+      <a href="#training">Training</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Dark draft</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="identity">
+          <div class="photo-placeholder" role="img" aria-label="Placeholder for Oscar Godwin’s professional photo">
+            <span class="photo-monogram" aria-hidden="true">OG</span>
+            <span class="photo-label" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo</span>
+          </div>
+          <div class="identity-copy">
+            <p class="place">Visakhapatnam, India</p>
+            <h1>Oscar Godwin</h1>
+          </div>
+        </div>
+        <p class="role">Manufacturing IT / IT-OT Specialist <span class="sep">|</span> AVEVA &amp; Rockwell MES <span class="sep">|</span> Trainer <span class="sep">|</span> Psychologist</p>
+        <p class="lede">I bridge the <strong>shop floor to enterprise systems</strong> — implementing, rolling out and supporting Manufacturing Execution Systems (MES), historian data and IT/OT integration so plants run on data people can trust.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/oscargodwin" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.88-2.77 3.81V23H8.34z"/></svg>
+            Connect on LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="mailto:oscargodwin@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            oscargodwin@gmail.com
+          </a>
+        </div>
+        <p class="collab">Collaborating with manufacturing sites across <strong>the UK, India, China, the USA, Mexico and Brazil</strong>.</p>
+      </div>
+
+      <div class="arch" role="img" aria-label="Diagram: shop floor devices and operators feed into MES and historian systems, which feed enterprise reporting and dashboards.">
+        <h2>How I work — shop floor to enterprise</h2>
+        <div class="layer"><b>Shop floor</b><span>Operators, devices and plant equipment where production actually happens</span></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="layer mid"><b>MES / Historian</b><span>AVEVA MES &amp; Rockwell FTPC — operations, quality, performance, historized tags</span></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="layer"><b>Enterprise</b><span>SQL, SSRS, dashboards and reporting that decision-makers can act on</span></div>
+        <p class="arch-note">MES implementation, rollout, support and training across that whole chain — not just one layer of it.</p>
+      </div>
+    </div>
+
+    <div class="proof" aria-label="Proof points">
+      <div><b>9</b><span>AVEVA certifications, incl. Composable &amp; Model-Driven MES</span></div>
+      <div><b>2 platforms</b><span>MES experience across AVEVA and Rockwell</span></div>
+      <div><b>6 countries</b><span>Global site collaboration — UK, India, China, USA, Mexico, Brazil</span></div>
+      <div><b>2,000+</b><span>NCC cadets trained across 5 camps in 5 states</span></div>
+    </div>
+  </div>
+
+  <!-- Impact -->
+  <section id="impact" aria-labelledby="impact-title">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title" id="impact-title">Selected impact</h2></div>
+    <p class="sec-sub">Real work, described the way a hiring manager reads it: the problem, what I did, and what changed. Client detail is generalised where it needs to be.</p>
+    <div class="impact-grid">
+      <article class="card featured">
+        <h3>Global AVEVA MES rollout &amp; support</h3>
+        <p class="context">Current role · global manufacturing sites</p>
+        <dl class="pdo">
+          <div><dt>Problem</dt><dd>Global sites needed the AVEVA MES template installed, upgraded and supported consistently — without depending on external integrators for every step.</dd></div>
+          <div><dt>What I did</dt><dd>Install and upgrade the MES template across sites; full AVEVA suite installs on fresh servers (<strong>System Platform, MES, Historian, SQL Server, Communication Drivers</strong>); L1 support ownership with live configuration changes, testing, commissioning, user training and documentation.</dd></div>
+          <div><dt>Outcome</dt><dd><strong>Built in-house capability</strong> for installation, configuration and first-level troubleshooting — reducing reliance on external global integrators, with documentation so the team can run it in my absence.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h3>Historian data &amp; monitoring</h3>
+        <p class="context">AVEVA Historian · central reporting</p>
+        <dl class="pdo">
+          <div><dt>Problem</dt><dd>Production data sat in site historians, hard to see centrally or compare across plants.</dd></div>
+          <div><dt>What I did</dt><dd>End-to-end historian tag historization; replicating historized tags to a <strong>central server for the Azure team’s reporting</strong>; dashboards monitoring historian tags from multiple sites; a configuration guide for repeatability.</dd></div>
+          <div><dt>Outcome</dt><dd>Multi-site production data visible in one place, ready for enterprise reporting.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h3>Month-end automation with SQL</h3>
+        <p class="context">MS SQL Server · process automation</p>
+        <dl class="pdo">
+          <div><dt>Problem</dt><dd>Month-end activities were manual, repetitive and dependent on who knew the steps.</dd></div>
+          <div><dt>What I did</dt><dd>Built <strong>ready-to-execute SQL procedures</strong> with Work Instruction documents, an advanced-SQL knowledge library for the team, and developments to automate repeated tasks.</dd></div>
+          <div><dt>Outcome</dt><dd>Most month-end activities automated — faster, consistent, and runnable by the wider team.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h3>Rockwell MES genealogy &amp; paperless operations</h3>
+        <p class="context">Quadruple Automation · FactoryTalk ProductionCentre</p>
+        <dl class="pdo">
+          <div><dt>Problem</dt><dd>Traceability and shop-floor data capture relied on paper and manual reporting.</dd></div>
+          <div><dt>What I did</dt><dd>FactoryTalk ProductionCentre <strong>genealogy and reporting features</strong>, paperless QR-code scanning integration, an advanced report interface, automated data purging and database optimisation, plus user training.</dd></div>
+          <div><dt>Outcome</dt><dd>Paperless, traceable operations — with a <strong>“Zero-Escalation” support rating</strong>.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h3>AVEVA Model-Driven MES delivery</h3>
+        <p class="context">SSM InfoTech · Visakhapatnam &amp; Kolkata sites</p>
+        <dl class="pdo">
+          <div><dt>Problem</dt><dd>Plants needed Model-Driven MES running reliably, with reporting and labelling integrated into daily operations.</dd></div>
+          <div><dt>What I did</dt><dd>Model-Driven MES solution management — <strong>debugging, hotfixes and reports</strong>; Work Tasks issue resolution and feature testing; SSRS reporting; BarTender label-printing integration; HMI/SCADA screens, real-time apps and custom .NET scripting; installing, configuring and testing on site.</dd></div>
+          <div><dt>Outcome</dt><dd>MES, reporting and labelling working as one system for site teams.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise" aria-labelledby="expertise-title">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title" id="expertise-title">Expertise</h2></div>
+    <p class="sec-sub">Grouped the way MES roles are actually scoped — platforms, plant systems, data, delivery and development.</p>
+    <div class="expertise">
+      <div class="exp-row"><h3>MES platforms</h3>
+        <ul class="chips"><li>AVEVA MES Operations</li><li>AVEVA MES Quality</li><li>AVEVA MES Performance</li><li>Composable MES</li><li>Model-Driven MES</li><li>AVEVA Work Tasks</li><li>Rockwell FactoryTalk ProductionCentre (FTPC)</li></ul></div>
+      <div class="exp-row"><h3>IT/OT &amp; plant systems</h3>
+        <ul class="chips"><li>AVEVA System Platform</li><li>Application Server</li><li>Device Integration</li><li>AVEVA Historian</li><li>OMI / InTouch</li><li>HMI / SCADA</li></ul></div>
+      <div class="exp-row"><h3>Data &amp; reporting</h3>
+        <ul class="chips"><li>MS SQL Server</li><li>SSRS</li><li>Stored procedures</li><li>Dashboards</li><li>BarTender</li></ul></div>
+      <div class="exp-row"><h3>Delivery</h3>
+        <ul class="chips"><li>MES rollout</li><li>Commissioning</li><li>Configuration management</li><li>Access management</li><li>Requirements gathering</li><li>Testing</li><li>Training</li><li>Documentation</li></ul></div>
+      <div class="exp-row"><h3>Development</h3>
+        <ul class="chips"><li>.NET</li><li>Java</li><li>JavaScript</li><li>Vaadin</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" aria-labelledby="cert-title">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title" id="cert-title">AVEVA certifications</h2></div>
+    <p class="sec-sub">Nine AVEVA certifications across MES, Work Tasks, Application Server and Device Integration. <strong>Click any linked certification to verify it on Credly.</strong></p>
+    <div class="cert-grid">
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/06ff3765-76ce-4ba9-96ff-e918f37d6a81" target="_blank" rel="noopener" aria-label="Verify Composable MES certification on Credly (opens in a new tab)">Composable MES <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Jan 2026</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/af2f6511-8817-444a-bb89-f6c496427f4b" target="_blank" rel="noopener" aria-label="Verify Advanced Model-Driven MES certification on Credly (opens in a new tab)">Advanced Model-Driven MES <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Aug 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/5357728a-6a78-4bc5-8008-3409c0e15935" target="_blank" rel="noopener" aria-label="Verify Introduction to Model-Driven MES certification on Credly (opens in a new tab)">Introduction to Model-Driven MES <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Aug 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b>Device Integration</b><span>AVEVA · Aug 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/4a7c91f6-420b-476d-9e56-5c1e61ff49d6" target="_blank" rel="noopener" aria-label="Verify Application Server certification on Credly (opens in a new tab)">Application Server <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Jul 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/03146307-438b-4654-ab7f-1a37873fa5d3" target="_blank" rel="noopener" aria-label="Verify Work Tasks certification on Credly (opens in a new tab)">Work Tasks <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Jul 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/04b352eb-ae41-47e9-a2b9-e8ff361e9f53" target="_blank" rel="noopener" aria-label="Verify MES Operations certification on Credly (opens in a new tab)">MES Operations <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Jul 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/f6d700ec-bbc5-4276-8bfe-30234b3cd9ac" target="_blank" rel="noopener" aria-label="Verify MES Quality certification on Credly (opens in a new tab)">MES Quality <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Jul 2025</span></div></div>
+      <div class="cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><b><a class="cert-link" href="https://www.credly.com/badges/2b42fa87-8c81-4aba-98b4-1105ffc11836" target="_blank" rel="noopener" aria-label="Verify MES Performance certification on Credly (opens in a new tab)">MES Performance <span class="ext" aria-hidden="true">↗</span></a></b><span>AVEVA · Jul 2025</span></div></div>
+    </div>
+  </section>
+
+  <!-- Recommendations -->
+  <section id="recommendations" aria-labelledby="recommendations-title">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title" id="recommendations-title">What colleagues say</h2></div>
+    <p class="sec-sub">Selected LinkedIn recommendations from managers, teammates and people Oscar has mentored.</p>
+    <div class="testimonial-shell" id="recommendationCarousel" aria-roledescription="carousel" aria-label="LinkedIn recommendations">
+      <div class="testimonial-top">
+        <p class="testimonial-kicker">LinkedIn recommendations</p>
+        <div class="testimonial-tools">
+          <span class="testimonial-counter" id="recommendationCounter" aria-hidden="true">1 / 7</span>
+          <button class="pause-btn" id="recommendationPause" type="button" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+      <div class="slides">
+        <figure class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 7">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>He is highly talented with strong knowledge of MES and troubleshooting... Oscar has excellent communication and training skills, making him a valuable asset to any organization.</blockquote>
+          <figcaption><strong>Naveen Chirra</strong><span>Software Engineer @ Airbus · Manufacturing IT | SCADA | MES · Worked with Oscar on the same team · Jan 2026</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 7" aria-hidden="true">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>One of the most technically sound and reliable professionals I've collaborated with. His expertise in Manufacturing IT, MES, AVEVA, and automation systems is truly impressive.</blockquote>
+          <figcaption><strong>Pujan Fulwala</strong><span>Project Engineer · AVEVA Certified · Manufacturing IT / IT-OT · Same team · Nov 2025</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 7" aria-hidden="true">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>What sets Oscar apart is not just his technical capability but also his professionalism and collaborative spirit. He communicates clearly, takes ownership of his work, and is always eager to contribute beyond his responsibilities.</blockquote>
+          <figcaption><strong>Riya Solanki</strong><span>AVEVA Certified Developer · Managed Oscar directly · Sep 2025</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 7" aria-hidden="true">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>Oscar is not only technically sound but also a strong communicator — able to bridge the gap between technical teams and stakeholders with ease.</blockquote>
+          <figcaption><strong>MD Rahmatullah</strong><span>SCADA &amp; PLC Engineer · AVEVA Certified · Same team · Jul 2025</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 7" aria-hidden="true">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>Oscar is an excellent mentor... Oscar always supported me and shared his knowledge generously, which helped me grow both personally and professionally.</blockquote>
+          <figcaption><strong>Prathap Singh M</strong><span>Splunk Observability Engineer · Studied together · May 2023</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 7" aria-hidden="true">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>Oscar is so passionate about his work and he is highly focused. He is an asset for any team or company. He keeps on inspiring others in the team.</blockquote>
+          <figcaption><strong>Srinishi Sivakumar</strong><span>Senior Project Engineer @ Wipro · Reported to Oscar · Dec 2020</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="7 of 7" aria-hidden="true">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>Oscar means contingency, contingency mean Oscar. He is a go-to person for all sorts of problems that we may come across.</blockquote>
+          <figcaption><strong>Sushlok Pankajala</strong><span>Analyst @ AccelQ · Same team · Dec 2020</span></figcaption>
+        </figure>
+      </div>
+      <div class="testimonial-controls">
+        <button class="arrow-btn" id="recommendationPrev" type="button" aria-label="Previous recommendation">←</button>
+        <div class="dots" id="recommendationDots" aria-label="Choose a recommendation"></div>
+        <button class="arrow-btn" id="recommendationNext" type="button" aria-label="Next recommendation">→</button>
+      </div>
+    </div>
+    <p class="recommendations-link"><a href="https://www.linkedin.com/in/oscargodwin/details/recommendations/" target="_blank" rel="noopener">See all 16 recommendations on LinkedIn ↗</a></p>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title" id="exp-title">Experience</h2></div>
+    <p class="sec-sub">From plant-floor operations to global MES rollout — each step closer to where manufacturing data is made and used.</p>
+    <ol class="timeline">
+      <li>
+        <span class="when">Nov 2025 — Present</span>
+        <h3>IT Specialist – Operation Technology · Vesuvius</h3>
+        <p>Global AVEVA MES rollout and support: template installation and upgrades, full-suite server installs, historian tag historization, L1 support ownership, testing, commissioning, training and documentation across sites in six countries.</p>
+      </li>
+      <li>
+        <span class="when">2024 — 2025</span>
+        <h3>AVEVA MES Project Engineer · SSM InfoTech</h3>
+        <p>Model-Driven MES delivery for Visakhapatnam and Kolkata sites — solution management, Work Tasks, SSRS reporting, BarTender integration, HMI/SCADA and .NET scripting.</p>
+      </li>
+      <li>
+        <span class="when">Feb 2022 — Jul 2024</span>
+        <h3>Rockwell MES roles · Quadruple Automation, Chennai</h3>
+        <p>FactoryTalk ProductionCentre genealogy and reporting, paperless QR-code scanning, database optimisation and user training, with a “Zero-Escalation” support rating.</p>
+      </li>
+      <li>
+        <span class="when">Nov 2020 — Jan 2022</span>
+        <h3>Manufacturing &amp; operations roles · SUSPA Pneumatics</h3>
+        <p>Earlier manufacturing and operations experience — the plant-floor grounding behind the systems work that followed.</p>
+      </li>
+    </ol>
+    <div class="parallel">
+      <p><strong>In parallel since Jun 2025:</strong> CADET Trainer with EXPA — training final-year NCC cadets across India (see Training below).</p>
+    </div>
+  </section>
+
+  <!-- Training -->
+  <section id="training" aria-labelledby="training-title">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title" id="training-title">Trainer &amp; psychologist</h2></div>
+    <p class="sec-sub">The differentiator most MES specialists don’t bring: I train people for a living, and I understand how they learn, resist and adopt change.</p>
+    <div class="train-grid">
+      <article class="card">
+        <h3>EXPA CADET Trainer</h3>
+        <p class="context">Jun 2025 — Present · NCC cadet training</p>
+        <div class="train-stats">
+          <div><b>5 camps</b><span>across 5 states in India</span></div>
+          <div><b>2,000+</b><span>final-year cadets trained</span></div>
+          <div><b>18–20 hrs</b><span>per camp, over 2 full days</span></div>
+        </div>
+        <p class="body">Each camp trains <strong>400–500 final-year NCC cadets</strong>, with written feedback from cadets and each camp’s Commanding Officers. The same facilitation carries into MES user training and rollout adoption on plant floors.</p>
+        <ul class="chips" style="margin-top:1rem" aria-label="Training topics">
+          <li>Communication</li><li>Teamwork</li><li>Leadership</li><li>Critical thinking</li><li>Goal-setting</li><li>Time management</li><li>Interview skills</li><li>Resume building</li><li>Risk management</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Psychology, applied to adoption</h3>
+        <p class="context">MS Psychology · trained Lay Counsellor</p>
+        <p class="body">Systems only deliver value when people use them well. A background in <strong>psychology and counselling</strong> shapes how I gather requirements, train users, document for real humans, and support teams through the change a new MES brings.</p>
+        <p class="body" style="margin-top:.8rem">It’s why “bridging the shop floor to enterprise systems” is as much about people as it is about platforms.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" aria-labelledby="edu-title">
+    <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title" id="edu-title">Education &amp; languages</h2></div>
+    <div class="edu-grid" style="margin-top:1.4rem">
+      <div class="edu"><b>MS Psychology</b><span>First Class</span></div>
+      <div class="edu"><b>BE Mechanical Engineering</b><span>First Class</span></div>
+      <div class="edu"><b>Tamil · English · Hindi</b><span>Plus German (elementary)</span></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="contact-box">
+      <h2 id="contact-title">Let’s connect</h2>
+      <p>Talking AVEVA MES, Manufacturing Execution Systems, IT/OT integration or manufacturing digitalization? The fastest route is LinkedIn — or email me directly.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/oscargodwin" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:oscargodwin@gmail.com">oscargodwin@gmail.com</a>
+        <button class="copy-btn" id="copyEmail" type="button">Copy email</button>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><strong style="color:var(--ink)">Oscar Godwin</strong> — Manufacturing IT / IT-OT Specialist | AVEVA &amp; Rockwell MES | Trainer | Psychologist</span>
+    <span><a href="https://www.linkedin.com/in/oscargodwin" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:oscargodwin@gmail.com">Email</a> &nbsp;·&nbsp; Visakhapatnam, India</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var toggle=document.getElementById('themeToggle');
+  toggle.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')!=='dark';
+    root.setAttribute('data-theme',dark?'dark':'light');
+    toggle.setAttribute('aria-pressed',dark?'true':'false');
+    toggle.textContent=dark?'Light draft':'Dark draft';
+  });
+  var copyBtn=document.getElementById('copyEmail');
+  var note=document.getElementById('copyNote');
+  copyBtn.addEventListener('click',function(){
+    var email='oscargodwin@gmail.com';
+    function done(){ note.textContent='Email copied: '+email; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done,function(){ note.textContent='Email: '+email; });
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=email; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ note.textContent='Email: '+email; }
+      document.body.removeChild(ta);
+    }
+  });
+  var carousel=document.getElementById('recommendationCarousel');
+  if(carousel){
+    var slides=Array.prototype.slice.call(carousel.querySelectorAll('.slide'));
+    var dotsWrap=document.getElementById('recommendationDots');
+    var counter=document.getElementById('recommendationCounter');
+    var pauseBtn=document.getElementById('recommendationPause');
+    var prevBtn=document.getElementById('recommendationPrev');
+    var nextBtn=document.getElementById('recommendationNext');
+    var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var current=0;
+    var timer=null;
+    var pausedByUser=false;
+    var hovered=false;
+    var focused=false;
+    var inView=true;
+    var dots=slides.map(function(_,i){
+      var dot=document.createElement('button');
+      dot.type='button';
+      dot.className='dot';
+      dot.setAttribute('aria-label','Go to recommendation '+(i+1)+' of '+slides.length);
+      dot.addEventListener('click',function(){ show(i); restart(); });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+    function show(next){
+      current=(next+slides.length)%slides.length;
+      slides.forEach(function(slide,i){
+        var active=i===current;
+        slide.classList.toggle('active',active);
+        slide.setAttribute('aria-hidden',active?'false':'true');
+        if('inert' in slide){ slide.inert=!active; }
+      });
+      dots.forEach(function(dot,i){
+        var active=i===current;
+        dot.classList.toggle('active',active);
+        if(active){ dot.setAttribute('aria-current','true'); }
+        else{ dot.removeAttribute('aria-current'); }
+      });
+      counter.textContent=(current+1)+' / '+slides.length;
+    }
+    function canRotate(){
+      return !reducedMotion.matches&&!pausedByUser&&!hovered&&!focused&&inView&&!document.hidden;
+    }
+    function stop(){
+      if(timer!==null){ window.clearInterval(timer); timer=null; }
+    }
+    function start(){
+      stop();
+      if(canRotate()){
+        timer=window.setInterval(function(){ show(current+1); },6000);
+      }
+    }
+    function restart(){ start(); }
+    prevBtn.addEventListener('click',function(){ show(current-1); restart(); });
+    nextBtn.addEventListener('click',function(){ show(current+1); restart(); });
+    if(reducedMotion.matches){
+      pauseBtn.hidden=true;
+    }else{
+      pauseBtn.addEventListener('click',function(){
+        pausedByUser=!pausedByUser;
+        pauseBtn.textContent=pausedByUser?'Resume':'Pause';
+        pauseBtn.setAttribute('aria-pressed',pausedByUser?'true':'false');
+        start();
+      });
+    }
+    carousel.addEventListener('mouseenter',function(){ hovered=true; stop(); });
+    carousel.addEventListener('mouseleave',function(){ hovered=false; start(); });
+    carousel.addEventListener('focusin',function(){ focused=true; stop(); });
+    carousel.addEventListener('focusout',function(event){
+      if(!carousel.contains(event.relatedTarget)){ focused=false; start(); }
+    });
+    carousel.addEventListener('keydown',function(event){
+      if(event.key==='ArrowLeft'){ event.preventDefault(); show(current-1); restart(); }
+      else if(event.key==='ArrowRight'){ event.preventDefault(); show(current+1); restart(); }
+      else if(event.key==='Home'){ event.preventDefault(); show(0); restart(); }
+      else if(event.key==='End'){ event.preventDefault(); show(slides.length-1); restart(); }
+    });
+    var touchX=null;
+    var touchY=null;
+    carousel.addEventListener('touchstart',function(event){
+      var touch=event.changedTouches[0];
+      touchX=touch.clientX; touchY=touch.clientY;
+    },{passive:true});
+    carousel.addEventListener('touchend',function(event){
+      if(touchX===null||touchY===null){ return; }
+      var touch=event.changedTouches[0];
+      var dx=touch.clientX-touchX;
+      var dy=touch.clientY-touchY;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){
+        show(current+(dx<0?1:-1));
+        restart();
+      }
+      touchX=null; touchY=null;
+    },{passive:true});
+    document.addEventListener('visibilitychange',start);
+    if('IntersectionObserver' in window){
+      var observer=new IntersectionObserver(function(entries){
+        inView=entries[0].isIntersecting;
+        start();
+      },{threshold:.2});
+      observer.observe(carousel);
+    }
+    if(reducedMotion.addEventListener){
+      reducedMotion.addEventListener('change',function(){
+        pauseBtn.hidden=reducedMotion.matches;
+        start();
+      });
+    }
+    show(0);
+    start();
+  }
+})();
+</script>
+</body>
+</html>
