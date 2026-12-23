@@ -96,8 +96,8 @@
   .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:3rem;align-items:center}
   .identity{display:flex;align-items:center;gap:1.3rem;margin-bottom:1.35rem}
   .photo-placeholder{position:relative;width:118px;aspect-ratio:4/5;flex:0 0 118px;display:grid;place-items:center;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:var(--shadow);overflow:hidden}
-  .photo-placeholder::before{content:"";position:absolute;inset:8px;border:1px dashed var(--line);border-radius:16px;pointer-events:none}
-  .photo-placeholder::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--accent-soft);opacity:.72;right:-72px;top:-72px}
+  
+  
   .photo-monogram{position:relative;z-index:1;font-family:"IBM Plex Mono",monospace;font-size:1.65rem;font-weight:600;letter-spacing:.08em;color:var(--accent)}
   .photo-label{position:absolute;z-index:1;left:50%;bottom:.72rem;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.32rem;padding:.2rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
   .photo-label svg{width:12px;height:12px}
@@ -307,7 +307,7 @@
     .brand small{display:none}
     .identity{gap:.95rem;margin-bottom:1.15rem}
     .photo-placeholder{width:88px;flex-basis:88px;border-radius:18px}
-    .photo-placeholder::before{inset:6px;border-radius:13px}
+    
     .photo-monogram{font-size:1.28rem}
     .photo-label{bottom:.55rem;padding:.16rem .45rem;font-size:.56rem}
     h1{font-size:clamp(2.35rem,11vw,3.2rem)}
